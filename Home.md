@@ -12,10 +12,46 @@ The following two pictures illustrate the path, the mapping and the line trackin
 [How to start the simulation?](#how-to-start-the-simulation)  
 ***
 ### Creating a gazebo world
+#### Create and export a track  
+The track was modelled in Blender 3D and exported to a track.dae file. This file was imported into the Gazebo simulation environment and saved to the next location:  
+`\\wsl.localhost\Ubuntu-24.04\home\rotidronik\ros2_ws\src\Week-1-8-Cognitive-robotics\turtlebot3_mogi\gazebo_models\track2`  
+The file was saved as model2.sdf.  
+#### Modify the SDF file  
 
+I opened the model2.sdf file in Visual Studio Code, where I made the following changes:
+
+1. Removed the sections containing the material and display settings for the 3D objects
+
+2. I set the static variable to 1 to make the path static and not fall to infinity
+
+#### Model configuration
+
+I also created a model.config file in the track2 folder to store the metadata for the model.
+
+#### Create a world file
+
+I created a world file called track_world.dae, which:
+* Loads the track2.dae file (the track)
+* Attaches the track to the world
+
+#### Start-up process
+
+The microbi_linefollow.launch file calls the track_world.sdf file, so that when the launch file is started, the corresponding track is automatically loaded into the simulation environment.
+
+It is important to note that the track_world.sdf file:
+
+* Only defines and places the track (track2 model) in the world
+
+* It does not include the TurtleBot3 model
+
+The robot must be added to the world separately, which is done in the launch file. The spawn_turtlebot_cmd code fragment is used to "spawn" the robot to the specified position on the track.
+This process ensures that both the track and the robot are properly loaded and positioned in the virtual environment when the simulation is started.
+***
 ### Mapping and break detection
+***
 
 ### Implementation of line tracking
+***
 
 ### How to start the simulation?
 
