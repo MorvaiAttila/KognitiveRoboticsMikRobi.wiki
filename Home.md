@@ -18,7 +18,7 @@ The track was modelled in Blender 3D and exported to a track.dae file. This file
 \\wsl.localhost\Ubuntu-24.04\home\rotidronik\ros2_ws\src\Week-1-8-Cognitive-robotics\turtlebot3_mogi\gazebo_models\track2 
 ```
 The file was saved as model2.sdf.  
-![GazeboCreation3](./images/GazeboCreation3.png)
+
 #### Modify the SDF file  
 
 I opened the `model2.sdf` file in Visual Studio Code, where I made the following changes:
@@ -26,6 +26,7 @@ I opened the `model2.sdf` file in Visual Studio Code, where I made the following
 1. Removed the sections containing the material and display settings for the 3D objects
 
 2. I set the static variable to 1 to make the path static and not fall to infinity
+![GazeboCreation3](./images/GazeboCreation3.png)
 
 #### Model configuration
 
