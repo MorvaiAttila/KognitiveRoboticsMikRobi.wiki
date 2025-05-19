@@ -140,6 +140,66 @@ The following key parameters have been set for the line tracking orbit in the SL
 ***
 
 ### Implementation of line tracking
+#### Overview
+
+* Purpose: Processes TurtleBot3's camera images using a pre-trained Convolutional Neural Network (CNN) to make navigation decisions.
+
+* Functionality: Follows a line based on camera input and continuously publishes movement commands to the `cmd_vel` topic.
+
+* Publishing Rate: Motion commands are published in a separate thread at 50 Hz for smooth, uninterrupted motion.
+
+#### System Components
+
+* Platform: TurtleBot3 tested in the Gazebo simulation environment.
+
+* Programming Language: Python.
+
+* Image Processing: Handled by OpenCV.
+
+* Model Loading: CNN model loaded with TensorFlow/Keras.
+
+#### ROS Topics
+
+* Image input: Subscribes to `/image_raw/compressed` for camera images.
+
+* Robot pose tracking: Subscribes to `/turtlebot3/pose` (type: `PoseStamped`).
+
+* Motion command output: Publishes velocity commands to `cmd_vel`.
+
+#### Image Preprocessing
+
+* Input images are resized to 24×24 pixels, converted to grayscale, and normalized using z-score normalization (mean and standard deviation).
+
+* Processed images are converted to arrays via `img_to_array()` for CNN input.
+
+#### CNN Prediction & Motion
+
+* The CNN outputs one of the following classes: "Left", "Right", "Forward", or "Nothing".
+
+* Decisions are smoothed using a buffer of recent predictions.
+
+* Default motion settings:
+
+    * Linear velocity: 0.12 m/s (forward)
+
+    * Angular velocity: Based on prediction
+
+        * "Left" → positive angular speed
+
+        * "Right" → negative angular speed
+
+        * "Forward" → zero angular speed
+
+* If "Nothing" is predicted multiple times in a row, the robot continues in the last known direction.
+
+* The system handles occasional frame loss while maintaining continuous motion.
+#### Additional Details
+
+* cv_bridge: Converts ROS `CompressedImage` messages into OpenCV-compatible images.
+
+* cv2.imshow: Used for visual debugging by displaying processed frames.
+
+* Pose tracking: Uses `PoseStamped` messages to track the robot’s position during simulation.
 ***
 
 ### How to start the simulation?
