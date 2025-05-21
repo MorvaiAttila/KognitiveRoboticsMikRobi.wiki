@@ -223,7 +223,8 @@ ros2 run turtlebot3_mogi_py line_follower_cnn
 ```
 And thats it.
 
+## Development opportunities:
 
-
-
-
+* Currently, rupture detection is based on image processing; this could be modified by adding an extra class to the CNN to detect ruptures
+* Remove the rupture-indicating marker after each lap
+* On straight, rupture-free segments, the robot could speed up because it follows a circular path
